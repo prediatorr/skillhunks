@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 3.1%;
+    --foreground: 0 0% 90%;
+    --card: 0 0% 5.9%;
+    --card-foreground: 0 0% 90%;
+    --popover: 0 0% 3.1%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 234 100% 63%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 234 100% 63%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 234 100% 63%;
+    --radius: 0.625rem;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #080808;
+    color: #e5e5e5;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .helical-void-root {
+    overflow: hidden;
+    background: #080808;
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  .scene-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .wave-section-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #F0F8FF 0%, #87CEEB 100%);
+    color: #333;
+  }
+
+  .wave-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+  }
+
+  .wave-overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+    text-align: center;
+    mix-blend-mode: overlay;
+  }
+
+  .matrix-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #e5e5e5;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .matrix-text span {
+    display: inline-block;
+    min-width: 0.5em;
+  }
+
+  .reveal-line {
+    display: block;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .reveal-line-inner {
+    display: block;
+    will-change: transform;
+  }
+
+  .reveal-clone {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    text-shadow: none;
+    color: #4353ff;
+  }
+}
+
+@layer utilities {
+  .transition-craft {
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
